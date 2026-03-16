@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load django_bootstrap5 %}
+
+{% block title %}
+{% if is_edit %}
+edit part of the courses
+{% else %}
+create a part of the courses
+{% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="container mt-4" style="max-width: 600px;">
+
+    <h2 class="mb-4 text-center">
+        {% if is_edit %}
+        edit part of the courses
+        {% else %}
+        create a part of the courses
+        {% endif %}
+    </h2>
+
+    <form method="post" action="">
+        {% csrf_token %}
+        {% bootstrap_form form %}
+
+        <div class="d-flex justify-content-between mt-3">
+            <a href="{% url 'course-details' course_id %}" class="btn btn-outline-secondary">
+                Отмена
+            </a>
+            {% bootstrap_button button_type="submit" content="Save" %}
+        </div>
+    </form>
+
+</div>
+{% endblock %}
