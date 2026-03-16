@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load django_bootstrap5 %}
+
+{% block title %}Courses{% endblock %}
+
+{% block content %}
+
+<h1 class="mb-4">Courses</h1>
+
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    {% for course in page_obj %}
+    <div class="col">
+        <div class="card h-100 shadow-sm">
+            <div class="card-header">
+                <h4 class="my-0 fw-normal">{{ course.title }}</h4>
+            </div>
+
+            <div class="card-body">
+                <p class="card-text text-muted">{{ course.description|truncatewords:20 }}</p>
+
+                <a href="{% url 'course_details' course.id %}"
+                    class="w-100 btn btn-lg btn-outline-primary">
+                    Details
+                </a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p class="text-muted">No courses available.</p>
+    {% endfor %}
+</div>
+
+<div class="mt-4">
+    {% include 'pagination.html' with page_obj=page_obj %}
+</div>
+
+{% endblock %}
